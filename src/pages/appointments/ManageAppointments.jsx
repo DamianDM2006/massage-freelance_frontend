@@ -62,7 +62,6 @@ const ManageAppointments = () => {
 
   const WhichButton = () => {
     if (apptId >= 1 && confirmed.length < 1) {
-      console.log(`confirmed length:`, confirmed.length);
       if ( reqDelete === false && reschedule === false) {
         return (
           <div className="whchbttn">
