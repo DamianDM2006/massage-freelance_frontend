@@ -1,8 +1,12 @@
 import { useState } from "react";
+import PhoneInput from "react-phone-number-input";
+import "react-phone-number-input/style.css";
 
 const PatientFormInputs = () => {
   const [selectedGender, setSelectedGender] = useState("");
   const [birthMonth, setBirthMonth] = useState("");
+  const [phone, setPhone] = useState("");
+
   return (
     <>
         <label><span>First Name:</span>
@@ -54,21 +58,14 @@ const PatientFormInputs = () => {
           <input
             name="line_user_id"
             type="text"
-            maxLength="50"
-            defaultValue="none"/>
+            maxLength="50"/>
         </label>
-        <label><span>Country Code:</span>
-          <input
-            name="countryCode"
-            maxLength="4"
-            defaultValue="+1" />
-        </label> 
         <label><span>Phone Number</span>
-          <input
-            name="phoneNum"
-            type="tel"
-            maxLength="20"/>
-        </label> 
+          <PhoneInput
+            name="phone"
+            value={phone}
+            onChange={setPhone}/>
+        </label>
         <label><span>Birth Year</span>
           <input
             name="bYear"

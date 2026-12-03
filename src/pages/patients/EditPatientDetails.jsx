@@ -3,6 +3,8 @@ import { useParams } from "react-router";
 import { useAuth } from "../../authentications/AuthContext.jsx";
 import { getPatient, updatePatientDetails } from "../../api/patients.js";
 import { usePath } from "../../assets/PathContext.jsx";
+import PhoneInput from "react-phone-number-input";
+import "react-phone-number-input/style.css";
 
 const EditPatientDetails = () => {
   const [error, setError] = useState(null);
@@ -10,11 +12,13 @@ const EditPatientDetails = () => {
   const { patientId } = useParams();
   const { token } = useAuth();
   const { setPatientName } = usePath();
+  const [phone, setPhone] = useState("");
 
   const syncPatient = async() => {
     try {
       const patientData = await getPatient(patientId, token);
       setPatient(patientData);
+      setPhone(patientData.phone === "+1 " || patientData.phone === "null" ?  "" : patientData.phone);
     } catch(err) {
       setError(err);
     }
@@ -36,8 +40,6 @@ const EditPatientDetails = () => {
 
   useEffect (() => {tryUpdatePatient()}, []);
 
-  console.log(patient);
-
   return (
     <>
       <h3>Edit Patient Details Page.</h3>
@@ -58,26 +60,20 @@ const EditPatientDetails = () => {
             name="email"
             type="email"
             maxLength="100"
-            defaultValue={patient.email}/>
+            defaultValue={patient.email !== "null" ? patient.email : ""}/>
         </label>
         <label><span>Line Id:</span>
           <input
             name="line_id"
             type="text"
             maxLength="50"
-            defaultValue={patient.line_user_id}/>
-        </label>
-        <label><span>Country Code:</span>
-          <input
-            name="countryCode"
-            maxLength="4"/>
+            defaultValue={patient.line_user_id !== "null" ? patient.line_user_id : ""}/>
         </label>
         <label><span>Phone Number:</span>
-          <input
-            name="phoneNum"
-            type="tel"
-            maxLength="20"
-            defaultValue={patient.phone}/>
+          <PhoneInput 
+            name="phone"
+            value={phone}
+            onChange={setPhone}/>
         </label>
         <button className="credsSmBtn">Submit</button>
       </form>

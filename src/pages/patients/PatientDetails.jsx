@@ -52,7 +52,7 @@ const PatientDetails = () => {
           <strong>Line ID:</strong>{`  ${patient.line_user_id !== "null" ? patient.line_user_id : ""}`}
         </li>
         <li>
-          <strong>Phone:</strong>{`  ${patient.phone !== "+1 " ? patient.phon : ""}`}
+          <strong>Phone:</strong>{`  ${patient.phone === "+1 " || patient.phone === "null" ? "" : patient.phone}`}
         </li>
         <li>
           <strong>Birthdate:</strong>{`  ${birthDate}`}
