@@ -1,32 +1,36 @@
 import { useState } from "react";
+import PhoneInput from "react-phone-number-input";
+import "react-phone-number-input/style.css";
 
 const PatientFormInputs = () => {
   const [selectedGender, setSelectedGender] = useState("");
   const [birthMonth, setBirthMonth] = useState("");
+  const [phone, setPhone] = useState("");
+
   return (
     <>
-        <label><span>firstName:</span>
+        <label><span>First Name:</span>
           <input
             name="firstName"
             type="text"
             maxLength="30"
             autoFocus/>
         </label>
-        <label><span>lastName:</span>
+        <label><span>Last Name:</span>
           <input
             name="lastName"
             required
             maxLength="35"
             placeholder="Required"/>
         </label>
-        <label><span>nickname:</span>
+        <label><span>Nickname:</span>
           <input
             name="nickname"
             required
             maxLength="30"
             placeholder="Required"/>
         </label>
-        <label><span>gender:</span>
+        <label><span>Gender:</span>
           <select
             name="gender"
             className="gender"
@@ -38,37 +42,31 @@ const PatientFormInputs = () => {
               <option value="female">Female</option>
           </select>
         </label>
-        <label><span>addressId:</span>
+        <label><span>Address Id:</span>
           <input
             name="addressId"
             value="1"
             type="hidden"/>
         </label> 
-        <label><span>email:</span>
+        <label><span>Email:</span>
           <input
             name="email"
             type="email"
             maxLength="100"/>
         </label>
-        <label><span>lineId:</span>
+        <label><span>Line Id:</span>
           <input
             name="line_user_id"
-            type="text"maxLength="50"
-            defaultValue="none"/>
+            type="text"
+            maxLength="50"/>
         </label>
-        <label><span>countryCode:</span>
-          <input
-            name="countryCode"
-            maxLength="4"
-            defaultValue="+1" />
-        </label> 
-        <label><span>phoneNum</span>
-          <input
-            name="phoneNum"
-            type="tel"
-            maxLength="20"/>
-        </label> 
-        <label><span>birthYear</span>
+        <label><span>Phone Number</span>
+          <PhoneInput
+            name="phone"
+            value={phone}
+            onChange={setPhone}/>
+        </label>
+        <label><span>Birth Year</span>
           <input
             name="bYear"
             type="number"
@@ -78,7 +76,7 @@ const PatientFormInputs = () => {
             required
             placeholder="Required"/>
         </label>
-        <label><span>birthMonth</span>
+        <label><span>Birth Month</span>
           <select
             name="bMonth"
             className="month"
@@ -101,7 +99,7 @@ const PatientFormInputs = () => {
               <option value="12" >December</option>
           </select>
         </label>
-        <label><span>birthDay</span>
+        <label><span>Birth Date</span>
           <input
             name="bDay"
             type="number"

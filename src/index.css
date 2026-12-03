@@ -246,6 +246,7 @@ select {
   grid-template-columns: 7em 1fr;
   text-align: right;
   margin: 3px;
+  max-width: 89%;
 }
 
 .patForm label span {
@@ -255,6 +256,10 @@ select {
 .patForm label input {
   background-color: rgb(244, 244, 205);
   max-width: 35em;
+}
+
+.patForm button {
+  justify-self: center;
 }
 
 .profile {
@@ -406,6 +411,11 @@ select {
 #navappt {
   display: grid;
   justify-items: center;
+}
+
+#pated {
+  display: grid;
+  justify-self: center;
 }
 
 #wsuccess {

@@ -3,6 +3,8 @@ import { useNavigate, useParams } from "react-router";
 import { useAuth } from "../../authentications/AuthContext.jsx";
 import { usePath } from "../../assets/PathContext.jsx";
 import { createPatient } from "../../api/patients.js";
+import PhoneInput from "react-phone-number-input";
+import "react-phone-number-input/style.css";
 
 import PatientFormInputs from "./PatientFormInputs.jsx";
 
@@ -27,9 +29,7 @@ const CreatePatient = () => {
     const addressId = formData.get("addressId");
     const email = formData.get("email");
     const lineId = formData.get("lineId");
-    const countryCode = formData.get("countryCode");
-    const phoneNum = formData.get("phoneNum");
-    const phone = countryCode[0] !== "+" ? "+" + countryCode + " " + phoneNum : countryCode + " " + phoneNum;
+    const phone = formData.get("phone");
     const bYear = formData.get("bYear");
     const bMonth = formData.get("bMonth");
     const bDay = formData.get("bDay");
