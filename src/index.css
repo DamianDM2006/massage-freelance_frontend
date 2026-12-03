@@ -408,6 +408,11 @@ select {
   justify-items: center;
 }
 
+#pated {
+  display: grid;
+  justify-self: center;
+}
+
 #wsuccess {
   justify-self: center;
 }

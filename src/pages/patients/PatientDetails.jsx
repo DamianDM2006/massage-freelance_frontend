@@ -13,7 +13,7 @@ const PatientDetails = () => {
   const [patient, setPatient] = useState({});
   const [error, setError] = useState(null);
   const navigate = useNavigate();
-  const { patientName, setPatientName } = usePath();
+  const { setPatientName } = usePath();
   const { clientId, serviceId, patientId} = useParams();
 
   if (!token) throw new Error(`Unathorized Attempt`);
@@ -21,13 +21,14 @@ const PatientDetails = () => {
   const syncPatient = async() => {
     try{
       const patientData = await getPatient(patientId, token);
+      setPatientName(patientData.nickname);
       setPatient(patientData);
     } catch(err) {
       setError(err);
     }
   };
 
-  useEffect(() => {syncPatient()}, [])
+  useEffect(() => {syncPatient()}, []);
 
   const PatientListItems = () => {
     const birthDate = patient.birthdate?.split("T")[0];
@@ -68,6 +69,9 @@ const PatientDetails = () => {
       <ul className="ptList">
         {!error && <PatientListItems />}
       </ul>
+      <NavLink id="pated" to={`/home/${clientId}/service/${serviceId}/patient/${patientId}/edit`}>
+        Edit Patient Details
+      </NavLink>
       {patient.patient_id && <PatientAddress pt={patient.patient_id} />}
       <section id="addbttns">
         <button className="credsSmBtn"
