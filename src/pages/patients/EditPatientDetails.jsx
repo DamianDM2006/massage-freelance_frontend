@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams } from "react-router";
+import { useParams, useNavigate } from "react-router";
 import { useAuth } from "../../authentications/AuthContext.jsx";
 import { getPatient, updatePatientDetails } from "../../api/patients.js";
 import { usePath } from "../../assets/PathContext.jsx";
@@ -9,7 +9,8 @@ import "react-phone-number-input/style.css";
 const EditPatientDetails = () => {
   const [error, setError] = useState(null);
   const [patient, setPatient] = useState({});
-  const { patientId } = useParams();
+  const { clientId, serviceId, patientId } = useParams();
+  const navigate = useNavigate();
   const { token } = useAuth();
   const { setPatientName } = usePath();
   const [phone, setPhone] = useState("");
@@ -29,10 +30,11 @@ const EditPatientDetails = () => {
   const tryUpdatePatient = async(formData) => {
     try {
       const data = Object.fromEntries(formData);
-      console.log(`data:`, data);
       const patientData = await updatePatientDetails(patientId, data, token);
       setPatient(patientData);
       setPatientName(patientData.nickname);
+      alert(`Patient's information has been updated for ${patientData.nickname}.`)
+      navigate(`/home/${clientId}/service/${serviceId}/patient/${patientId}`);
     } catch(err) {
       setError(err);
     }
@@ -67,7 +69,7 @@ const EditPatientDetails = () => {
             name="line_id"
             type="text"
             maxLength="50"
-            defaultValue={patient.line_user_id !== "null" ? patient.line_user_id : ""}/>
+            defaultValue={patient.line_user_id === "null" || patient.line_user_id === "undefined" ? "" : patient.line_user_id}/>
         </label>
         <label><span>Phone Number:</span>
           <PhoneInput 
