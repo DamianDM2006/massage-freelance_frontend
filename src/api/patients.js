@@ -105,4 +105,26 @@ export const updatePatientAddress = async(id, formData, token) => {
     if (!response.ok) throw new Error(`status ${response.status}: ${response.statusText}!! `);
     return textResult;
   };
-}
+};
+
+export const updatePatientDetails = async(id, formData, token) => {
+  const response = await fetch(BASE_URL + "/patients/" + id, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: "Bearer " + token
+    },
+    body: JSON.stringify(formData)
+  });
+    const contentType = response.headers.get('Content-Type');
+
+  if (contentType && contentType.includes('application/json')) {
+    const jsonResult = await response.json();
+    if (!response.ok) throw new Error(`status ${response.status}: ${response.statusText}!! `);
+    return jsonResult;
+  } else {
+    const textResult = await response.text();
+    if (!response.ok) throw new Error(`status ${response.status}: ${response.statusText}!! `);
+    return textResult;
+  };
+};

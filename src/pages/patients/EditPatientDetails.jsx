@@ -1,14 +1,15 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router";
 import { useAuth } from "../../authentications/AuthContext.jsx";
-import { getPatient } from "../../api/patients.js";
-// import { usePath } from "../../assets/PathContext.jsx";
+import { getPatient, updatePatientDetails } from "../../api/patients.js";
+import { usePath } from "../../assets/PathContext.jsx";
 
 const EditPatientDetails = () => {
   const [error, setError] = useState(null);
   const [patient, setPatient] = useState({});
-  const { clientId, serviceId, patientId } = useParams();
+  const { patientId } = useParams();
   const { token } = useAuth();
+  const { setPatientName } = usePath();
 
   const syncPatient = async() => {
     try {
@@ -21,12 +22,26 @@ const EditPatientDetails = () => {
 
   useEffect(() => {syncPatient()}, []);
 
+  const tryUpdatePatient = async(formData) => {
+    try {
+      const data = Object.fromEntries(formData);
+      console.log(`data:`, data);
+      const patientData = await updatePatientDetails(patientId, data, token);
+      setPatient(patientData);
+      setPatientName(patientData.nickname);
+    } catch(err) {
+      setError(err);
+    }
+  };
+
+  useEffect (() => {tryUpdatePatient()}, []);
+
   console.log(patient);
 
   return (
     <>
       <h3>Edit Patient Details Page.</h3>
-      <form className="patForm">
+      <form className="patForm" action={tryUpdatePatient}>
         <label><span>Last Name:</span>
           <input
           name="lastName"
@@ -64,6 +79,7 @@ const EditPatientDetails = () => {
             maxLength="20"
             defaultValue={patient.phone}/>
         </label>
+        <button className="credsSmBtn">Submit</button>
       </form>
     </>
   )
